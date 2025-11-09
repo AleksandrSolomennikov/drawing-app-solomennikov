@@ -8,7 +8,7 @@ import javafx.scene.paint.Color;
 import java.io.BufferedReader;
 import java.io.IOException;
 
-public class NaiveShapeFileReader implements ShapeFileReader {
+public class    NaiveShapeFileReader implements ShapeFileReader {
 
     public static final int DEFAULT_WIDTH = 1000;
     public static final int DEFAULT_HEIGHT = 1000;
