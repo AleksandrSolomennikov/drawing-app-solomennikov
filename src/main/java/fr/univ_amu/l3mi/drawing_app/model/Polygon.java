@@ -26,4 +26,18 @@ public class Polygon extends AbstractShape{
 		
 		return points;
 	}
+	
+	@Override
+	public boolean contains(Point2D point) {
+		javafx.scene.shape.Polygon polygon = new javafx.scene.shape.Polygon();
+		
+		for (Point2D element : getPoints()) {
+			double x = element.getX();
+			double y = element.getY();
+			polygon.getPoints().add(x);
+			polygon.getPoints().add(y);
+		}
+		
+		return polygon.contains(point);
+	}
 }

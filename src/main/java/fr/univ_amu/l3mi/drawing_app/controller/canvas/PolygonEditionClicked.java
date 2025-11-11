@@ -42,6 +42,8 @@ public class PolygonEditionClicked implements ContextState{
 		context.addShape(line);
 		context.repaint();
 		
+		PolygonEdition.incrementEdges();
+		
 		
 		switchToPolygonEdition(context, x, y, points);
 	}

@@ -5,6 +5,8 @@ import fr.univ_amu.l3mi.drawing_app.view.CanvasView;
 import javafx.geometry.Point2D;
 import javafx.scene.paint.Color;
 
+import java.util.List;
+
 public class CanvasControllerContext implements PencilValues {
     private Point2D mousePoint;
     private final ShapeCanvasController shapeCanvasController;
@@ -76,7 +78,7 @@ public class CanvasControllerContext implements PencilValues {
     }
 
     public void switchToDeleteMode() {
-        // TODO : add delete mode
+        changeState(new DeleteMode());
     }
 
     public void redo() {
@@ -112,6 +114,14 @@ public class CanvasControllerContext implements PencilValues {
     }
     public void repaint(){
         shapeCanvasController.repaint();
+    }
+    
+    public List<Shape> shapesContaining (Point2D point) {
+        return shapeCanvasController.shapesContaining(point);
+    }
+    
+    public void remove(Shape shape) {
+        shapeCanvasController.remove(shape);
     }
     
     public void strokeCross(CanvasView view, int crossStrokeWidth){

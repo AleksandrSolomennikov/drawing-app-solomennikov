@@ -3,6 +3,8 @@ package fr.univ_amu.l3mi.drawing_app.model;
 import java.util.ArrayList;
 import java.util.List;
 
+import javafx.geometry.Point2D;
+
 public class ShapeContainer {
     private final List<Shape> shapes = new ArrayList<>();
     private double width;
@@ -35,5 +37,18 @@ public class ShapeContainer {
     public void clear(){
         shapes.clear();
     }
-
+    
+    public List<Shape> shapesContaining(Point2D point) {
+        List<Shape> shapesContained = new ArrayList<>();
+        for(Shape shape : shapes){
+            if(shape.contains(point)){
+                shapesContained.add(shape);
+            }
+        }
+        return shapesContained;
+    }
+    
+    public void remove(Shape shape) {
+        shapes.remove(shape);
+    }
 }

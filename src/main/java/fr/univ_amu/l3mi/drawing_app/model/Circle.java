@@ -12,7 +12,6 @@ public class Circle extends AbstractShape{
 		return visitor.visit(this);
 	}
 	
-	//Circle(center : Point2D, onCircle : Point2D, fillColor : Color, strokeColor : Color, strokeWidth : double)
 	
 	public Circle(Point2D center, Point2D onCircle, Color fillColor, Color strokeColor, double strokeWidth) {
 		super(fillColor, strokeColor, strokeWidth);
@@ -28,5 +27,16 @@ public class Circle extends AbstractShape{
 	
 	public double getRadius() {
 		return radius;
+	}
+	
+	@Override
+	public boolean contains(Point2D point) {
+		boolean xCheck = point.getX() >= center.getX() - radius &&
+						point.getX() <= center.getX() + radius;
+		
+		boolean yCheck = point.getY() >= center.getY() - radius &&
+						point.getY() <= center.getY() + radius;
+		
+		return xCheck && yCheck;
 	}
 }

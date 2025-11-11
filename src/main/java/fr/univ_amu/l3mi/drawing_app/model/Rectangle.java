@@ -19,6 +19,10 @@ public class Rectangle extends AbstractShape {
     public Point2D getTopLeftCorner() {
         return getPoint(0);
     }
+    
+    public Point2D getBottomRightCorner() {
+        return getPoint(1);
+    }
 
     public double getWidth(){
         return getPoint(1).getX() - getPoint(0).getX();
@@ -31,5 +35,26 @@ public class Rectangle extends AbstractShape {
     @Override
     public <R> R accept(ShapeVisitor<R> visitor) {
         return visitor.visit(this);
+    }
+    
+    @Override
+    public boolean contains(Point2D point) {
+        Point2D topLeftCorner = getTopLeftCorner();
+        Point2D bottomRightCorner = getBottomRightCorner();
+	    
+	    return isInside(point, topLeftCorner, bottomRightCorner);
+    }
+    
+    
+    private boolean isInside(Point2D point, Point2D topLeftCorner, Point2D bottomRightCorner) {
+        boolean xCheck = point.getX() >= topLeftCorner.getX() &&
+                        point.getX() <= bottomRightCorner.getX();
+        
+        boolean yCheck = point.getY() >= topLeftCorner.getY() &&
+                        point.getY() <= bottomRightCorner.getY();
+        
+        
+        return xCheck && yCheck;
+        
     }
 }
