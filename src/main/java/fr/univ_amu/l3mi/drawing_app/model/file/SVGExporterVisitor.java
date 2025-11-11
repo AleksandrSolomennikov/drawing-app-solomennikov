@@ -1,9 +1,6 @@
 package fr.univ_amu.l3mi.drawing_app.model.file;
 
-import fr.univ_amu.l3mi.drawing_app.model.Rectangle;
-import fr.univ_amu.l3mi.drawing_app.model.Shape;
-import fr.univ_amu.l3mi.drawing_app.model.ShapeContainer;
-import fr.univ_amu.l3mi.drawing_app.model.ShapeVisitor;
+import fr.univ_amu.l3mi.drawing_app.model.*;
 import javafx.geometry.Point2D;
 import javafx.scene.paint.Color;
 
@@ -44,6 +41,43 @@ public class SVGExporterVisitor implements ShapeVisitor<String>, ShapeFileWriter
                 "\" stroke-width=\"" +
                 rectangle.getStrokeWidth() +
                 "\" />";
+    }
+    
+    @Override
+    public String visit(Circle circle) {
+        return "<circle r=\"" + circle.getRadius() +
+            "\" cx=\"" +
+            circle.getCenter().getX() +
+            "\" cy=\"" +
+            circle.getCenter().getY() +
+            "\" fill=\"" +
+            convertColorToString(circle.getFillColor()) +
+            "\" stroke=\"" +
+            convertColorToString(circle.getStrokeColor()) +
+            "\" stroke-width=\"" +
+            circle.getStrokeWidth() +
+            "\" />";
+    }
+    
+    @Override
+    public String visit(Polygon polygon) {
+        StringBuilder builder = new StringBuilder();
+        builder.append("<polygon points=\"");
+        for (Point2D point : polygon.getPoints()) {
+            builder.append(point.getX());
+            builder.append(",");
+            builder.append(point.getY());
+            builder.append(" ");
+        }
+        builder.deleteCharAt(builder.length() - 1);
+        builder.append("\"");
+        builder.append(" style=\"");
+        builder.append("fill:").append(convertColorToString(polygon.getFillColor())).append(";");
+        builder.append("stroke:").append(convertColorToString(polygon.getStrokeColor())).append(";");
+        builder.append("stroke-width:").append(polygon.getStrokeWidth()).append(";");
+        builder.append("\" />");
+        
+        return builder.toString();
     }
 
     @Override

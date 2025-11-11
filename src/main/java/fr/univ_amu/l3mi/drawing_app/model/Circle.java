@@ -1,0 +1,32 @@
+package fr.univ_amu.l3mi.drawing_app.model;
+
+import javafx.geometry.Point2D;
+import javafx.scene.paint.Color;
+
+public class Circle extends AbstractShape{
+	private final Point2D center;
+	private final double radius;
+	
+	@Override
+	public <R> R accept(ShapeVisitor<R> visitor) {
+		return visitor.visit(this);
+	}
+	
+	//Circle(center : Point2D, onCircle : Point2D, fillColor : Color, strokeColor : Color, strokeWidth : double)
+	
+	public Circle(Point2D center, Point2D onCircle, Color fillColor, Color strokeColor, double strokeWidth) {
+		super(fillColor, strokeColor, strokeWidth);
+		this.center = center;
+		this.radius = Math.sqrt(Math.pow(center.getX() - onCircle.getX(), 2) + Math.pow(center.getY() - onCircle.getY(), 2));
+		
+		addPoints(center, onCircle);
+	}
+	
+	public Point2D getCenter() {
+		return center;
+	}
+	
+	public double getRadius() {
+		return radius;
+	}
+}
