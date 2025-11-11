@@ -13,23 +13,33 @@ public class PolygonEdition implements ContextState{
 	
 	private final List<Point2D> points = new ArrayList<>();
 	
+	public PolygonEdition() {}
+	
+	public PolygonEdition(List<Point2D> points) {
+		this.points.addAll(points);
+	}
+	
 	public void paint(CanvasControllerContext context, CanvasView view) {
 		context.strokeCross(view, CROSS_STROKE_WIDTH);
-		strokeLine(context, view);
+		//strokeLine(context, view);
 	}
 	
 	public void actionOnLeftMousePressed(CanvasControllerContext context, double x, double y) {
 		
-		points.add(new Point2D(x, y));
+		if (points.isEmpty()) {
+			points.add(new Point2D(x, y));
+		}
 		
-		if (points.size() > 1) {
+		switchToPolygonEditionClicked(context, x, y, points);
+		
+		/*if (points.size() > 1) {
 			List<Point2D> edgePoints = new ArrayList<>();
 			edgePoints.add(points.getLast());
 			edgePoints.add(points.get(points.size() - 2));
 			Shape line = new Polygon(edgePoints, context.getFillColor(), context.getStrokeColor(), context.getStrokeWidth());
 			context.addShape(line);
 			context.repaint();
-		}
+		}*/
 		
 	}
 	
@@ -55,16 +65,16 @@ public class PolygonEdition implements ContextState{
 		context.getShapeCanvasController().repaint();
 	}
 	
-	private void switchToPolygonEditionClicked(CanvasControllerContext context, double x, double y) {
+	private void switchToPolygonEditionClicked(CanvasControllerContext context, double x, double y, List<Point2D> points) {
 		context.setMousePoint(new Point2D(x, y));
-		context.changeState(new PolygonEditionClicked(new Point2D(x, y)));
+		context.changeState(new PolygonEditionClicked(points));
 	}
 	
-	private void strokeLine(CanvasControllerContext context, CanvasView view) {
+	/*private void strokeLine(CanvasControllerContext context, CanvasView view) {
 		if (!points.isEmpty()) {
 			Point2D startPoint = points.getLast();
 			Point2D endPoint = context.getMousePoint();
 			view.drawLine(startPoint, endPoint, context.getStrokeColor(), context.getStrokeWidth());
 		}
-	}
+	}*/
 }
