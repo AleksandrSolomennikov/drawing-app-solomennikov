@@ -4,7 +4,6 @@ import javafx.geometry.Point2D;
 import javafx.scene.paint.Color;
 
 public class Circle extends AbstractShape{
-	private final Point2D center;
 	private final double radius;
 	
 	@Override
@@ -15,14 +14,13 @@ public class Circle extends AbstractShape{
 	
 	public Circle(Point2D center, Point2D onCircle, Color fillColor, Color strokeColor, double strokeWidth) {
 		super(fillColor, strokeColor, strokeWidth);
-		this.center = center;
 		this.radius = Math.sqrt(Math.pow(center.getX() - onCircle.getX(), 2) + Math.pow(center.getY() - onCircle.getY(), 2));
 		
-		addPoints(center, onCircle);
+		addPoints(center);
 	}
 	
 	public Point2D getCenter() {
-		return center;
+		return getPoint(0);
 	}
 	
 	public double getRadius() {
@@ -31,11 +29,11 @@ public class Circle extends AbstractShape{
 	
 	@Override
 	public boolean contains(Point2D point) {
-		boolean xCheck = point.getX() >= center.getX() - radius &&
-						point.getX() <= center.getX() + radius;
+		boolean xCheck = point.getX() >= getPoint(0).getX() - radius &&
+						point.getX() <= getPoint(0).getX() + radius;
 		
-		boolean yCheck = point.getY() >= center.getY() - radius &&
-						point.getY() <= center.getY() + radius;
+		boolean yCheck = point.getY() >= getPoint(0).getY() - radius &&
+						point.getY() <= getPoint(0).getY() + radius;
 		
 		return xCheck && yCheck;
 	}

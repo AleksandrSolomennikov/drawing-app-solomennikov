@@ -16,9 +16,7 @@ public class ViewerMode implements ContextState{
 	
 	@Override
 	public void paint(CanvasControllerContext context, CanvasView view) {
-		
-		//context.switchToViewerMode();
-		//context.paint(view);
+		// nothing
 	}
 	
 	@Override

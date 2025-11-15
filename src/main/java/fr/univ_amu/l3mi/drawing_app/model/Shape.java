@@ -18,4 +18,6 @@ public interface Shape {
     Point2D getPoint(int index);
     
     boolean contains(Point2D point);
+    
+    void translate(double x, double y);
 }

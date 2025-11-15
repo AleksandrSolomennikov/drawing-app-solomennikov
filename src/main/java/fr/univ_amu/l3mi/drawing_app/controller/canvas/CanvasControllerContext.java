@@ -66,7 +66,7 @@ public class CanvasControllerContext implements PencilValues {
     }
 
     public void switchToMoveMode() {
-        // TODO : add move mode
+        changeState(new MoveMode());
     }
 
     public void switchToCircleEdition() {

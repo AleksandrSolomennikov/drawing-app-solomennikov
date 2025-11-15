@@ -5,7 +5,6 @@ import fr.univ_amu.l3mi.drawing_app.view.CanvasView;
 import javafx.geometry.Point2D;
 import javafx.scene.paint.Color;
 
-import java.util.Arrays;
 import java.util.List;
 
 public class DrawVisitor implements ShapeVisitor<Void> {
@@ -51,6 +50,10 @@ public class DrawVisitor implements ShapeVisitor<Void> {
     }
 
     private void visit(Shape shape) {
+        shape.accept(this);
+    }
+    
+    public void drawShape(Shape shape) {
         shape.accept(this);
     }
 }

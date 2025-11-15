@@ -50,5 +50,14 @@ public abstract class AbstractShape implements Shape {
     public Point2D getPoint(int index) {
         return points.get(index);
     }
+    
+    
+    @Override
+    public void translate(double x, double y) {
+        for (int i = 0; i < points.size(); i++) {
+            Point2D point = points.get(i);
+            points.set(i, new Point2D(point.getX() + x, point.getY() + y));
+        }
+    }
 
 }
