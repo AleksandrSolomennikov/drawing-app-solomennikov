@@ -2,7 +2,6 @@ package fr.univ_amu.l3mi.drawing_app.controller.canvas;
 
 import fr.univ_amu.l3mi.drawing_app.view.CanvasView;
 import javafx.geometry.Point2D;
-import javafx.scene.paint.Color;
 
 public class RectangleEdition implements ContextState {
 	public static final int CROSS_STROKE_WIDTH = 2;

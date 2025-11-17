@@ -5,6 +5,7 @@ import fr.univ_amu.l3mi.drawing_app.view.CanvasView;
 import javafx.geometry.Point2D;
 import javafx.scene.paint.Color;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class DeleteMode implements ContextState{
@@ -19,7 +20,8 @@ public class DeleteMode implements ContextState{
 	public void actionOnLeftMouseReleased(CanvasControllerContext context, double x, double y) {
 		List<Shape> containedShapesOnPointClicked = context.shapesContaining(new Point2D(x, y));
 		if (!containedShapesOnPointClicked.isEmpty()) {
-			context.remove(containedShapesOnPointClicked.getLast());
+			context.applyCommand(new DeleteShapesCommand(containedShapesOnPointClicked));
+			//context.remove(containedShapesOnPointClicked.getLast());
 		}
 	}
 	

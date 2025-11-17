@@ -4,6 +4,7 @@ import fr.univ_amu.l3mi.drawing_app.model.Shape;
 import fr.univ_amu.l3mi.drawing_app.view.CanvasView;
 import javafx.geometry.Point2D;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class MoveMode implements ContextState{
@@ -16,6 +17,7 @@ public class MoveMode implements ContextState{
 	public void actionOnLeftMousePressed(CanvasControllerContext context, double x, double y) {
 		List<Shape> shapesOnPointClicked = context.shapesContaining(new Point2D(x, y));
 		if (!shapesOnPointClicked.isEmpty()) {
+			//context.applyCommand(new DeleteShapesCommand(shapeToRemove));
 			context.remove(shapesOnPointClicked.getLast());
 			switchToMoveModeClicked(context, shapesOnPointClicked, x, y);
 		}

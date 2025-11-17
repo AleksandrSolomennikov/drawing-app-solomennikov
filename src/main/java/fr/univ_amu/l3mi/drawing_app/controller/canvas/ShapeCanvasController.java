@@ -80,6 +80,7 @@ public class ShapeCanvasController implements CanvasController, PencilValues {
 
     public void clear(){
         shapeContainer.clear();
+        context.clearHistory();
         repaint();
     }
 

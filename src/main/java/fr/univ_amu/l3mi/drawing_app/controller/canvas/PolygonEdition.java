@@ -60,7 +60,7 @@ public class PolygonEdition implements ContextState{
 			nbEdges--;
 		}
 		
-		context.addShape(polygon);
+		context.applyCommand(new AddShapeCommand(polygon));
 		context.repaint();
 	}
 	

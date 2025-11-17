@@ -13,14 +13,14 @@ import java.io.StringReader;
 
 import static org.assertj.core.api.Assertions.*;
 
-class NaiveShapeFileReaderTest {
+class SerializerShapeFileReaderTest {
 
-    private NaiveShapeFileReader reader;
+    private SerializerShapeFileReader reader;
     private ShapeContainer container;
 
     @BeforeEach
     void setUp() {
-        reader = new NaiveShapeFileReader();
+        reader = new SerializerShapeFileReader();
         container = new ShapeContainer();
     }
 
@@ -69,9 +69,9 @@ class NaiveShapeFileReaderTest {
         reader.readShapes(container, bufferedReader);
 
         // Then
-        assertThat(container.getWidth()).isEqualTo(NaiveShapeFileReader.DEFAULT_WIDTH);
-        assertThat(container.getHeight()).isEqualTo(NaiveShapeFileReader.DEFAULT_HEIGHT);
-        assertThat(container.getWidth()).isEqualTo(NaiveShapeFileReader.DEFAULT_WIDTH);
+        assertThat(container.getWidth()).isEqualTo(SerializerShapeFileReader.DEFAULT_WIDTH);
+        assertThat(container.getHeight()).isEqualTo(SerializerShapeFileReader.DEFAULT_HEIGHT);
+        assertThat(container.getWidth()).isEqualTo(SerializerShapeFileReader.DEFAULT_WIDTH);
         assertThat(container.getShapes()).hasSize(1);
     }
 

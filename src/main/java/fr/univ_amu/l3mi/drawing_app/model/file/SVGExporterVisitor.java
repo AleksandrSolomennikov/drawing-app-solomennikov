@@ -76,7 +76,6 @@ public class SVGExporterVisitor implements ShapeVisitor<String>, ShapeFileWriter
         builder.append("stroke:").append(convertColorToString(polygon.getStrokeColor())).append(";");
         builder.append("stroke-width:").append(polygon.getStrokeWidth()).append(";");
         builder.append("\" />");
-        
         return builder.toString();
     }
 

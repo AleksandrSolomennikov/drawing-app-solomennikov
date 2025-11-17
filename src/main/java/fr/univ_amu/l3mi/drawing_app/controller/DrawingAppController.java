@@ -3,7 +3,7 @@ package fr.univ_amu.l3mi.drawing_app.controller;
 import fr.univ_amu.l3mi.drawing_app.controller.canvas.Mode;
 import fr.univ_amu.l3mi.drawing_app.controller.canvas.PencilValues;
 import fr.univ_amu.l3mi.drawing_app.controller.canvas.ShapeCanvasController;
-import fr.univ_amu.l3mi.drawing_app.model.file.NaiveShapeFileReader;
+import fr.univ_amu.l3mi.drawing_app.model.file.SerializerShapeFileReader;
 import fr.univ_amu.l3mi.drawing_app.model.file.SVGExporterVisitor;
 import fr.univ_amu.l3mi.drawing_app.model.file.ShapeFileWriterVisitor;
 import fr.univ_amu.l3mi.drawing_app.view.Controller;
@@ -50,7 +50,7 @@ public class DrawingAppController implements Controller<DrawingAppView>, PencilV
                             new ShapeFileWriterVisitor().writeShapes(shapeCanvasController.getShapeContainer(), writer),
                     FileExtension.DAFF);
             case "LoadButton" -> {
-                view.readFile((reader) -> new NaiveShapeFileReader().readShapes(shapeCanvasController.getShapeContainer(), reader),
+                view.readFile((reader) -> new SerializerShapeFileReader().readShapes(shapeCanvasController.getShapeContainer(), reader),
                         FileExtension.DAFF);
                 shapeCanvasController.repaint();
             }

@@ -19,50 +19,16 @@ public class ShapeFileWriterVisitor implements ShapeVisitor<String>, ShapeFileWr
 
     @Override
     public String visit(Rectangle r) {
-        return "Rectangle " + r.getPoint(0).getX() + " " + r.getPoint(0).getY()
-                + " " + r.getPoint(1).getX() + " " + r.getPoint(1).getY()  + " "
-                + r.getFillColor() + " " + r.getStrokeColor()
-                + " " + r.getStrokeWidth();
+        return RectangleSerializer.getInstance().serialize(r);
     }
     
     @Override
     public String visit(Circle c) {
-        StringBuilder str = new StringBuilder();
-        str.append("Circle ");
-        str.append(c.getPoint(0).getX());
-        str.append(" ");
-        str.append(c.getPoint(0).getY());
-        str.append(" ");
-        str.append(c.getRadius());
-        str.append(" ");
-        str.append(c.getFillColor());
-        str.append(" ");
-        str.append(c.getStrokeColor());
-        str.append(" ");
-        str.append(c.getStrokeWidth());
-        
-        /*"Circle " + c.getPoint(0).getX() + " " + c.getPoint(0).getY()
-            + " " + c.getPoint(1).getX() + " " + c.getPoint(1).getY()
-            + " " + c.getFillColor() + " "*/
-        
-        return str.toString();
+        return CircleSerializer.getInstance().serialize(c);
     }
     
     @Override
     public String visit(Polygon p) {
-        StringBuilder str = new StringBuilder();
-        str.append("Polygon ");
-        for (Point2D point : p.getPoints()) {
-            str.append(point.getX());
-            str.append(" ");
-            str.append(point.getY());
-            str.append(" ");
-        }
-        str.append(p.getFillColor());
-        str.append(" ");
-        str.append(p.getStrokeColor());
-        str.append(" ");
-        str.append(p.getStrokeWidth());
-        return str.toString();
+        return PolygonSerializer.getInstance().serialize(p);
     }
 }

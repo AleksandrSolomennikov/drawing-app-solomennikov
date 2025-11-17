@@ -44,7 +44,7 @@ public class RectangleEditionClicked implements ContextState {
 		context.setMousePoint(new Point2D(x, y));
 		Shape rectangle = new Rectangle(pointClicked, context.getMousePoint(), context.getFillColor(),
 			context.getStrokeColor(), context.getShapeCanvasController().getStrokeWidth());
-		context.addShape(rectangle);
+		context.applyCommand(new AddShapeCommand(rectangle));
 		context.switchToRectangleEdition();
 		context.repaint();
 	}

@@ -25,7 +25,7 @@ public class CircleEditionClicked implements ContextState{
 		context.setMousePoint(new Point2D(x, y));
 		Shape circle = new Circle(pointClicked, context.getMousePoint(), context.getFillColor(),
 			context.getStrokeColor(), context.getShapeCanvasController().getStrokeWidth());
-		context.addShape(circle);
+		context.applyCommand(new AddShapeCommand(circle));
 		context.switchToCircleEdition();
 		context.repaint();
 	}

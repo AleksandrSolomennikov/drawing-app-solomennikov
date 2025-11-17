@@ -14,7 +14,8 @@ public class Circle extends AbstractShape{
 	
 	public Circle(Point2D center, Point2D onCircle, Color fillColor, Color strokeColor, double strokeWidth) {
 		super(fillColor, strokeColor, strokeWidth);
-		this.radius = Math.sqrt(Math.pow(center.getX() - onCircle.getX(), 2) + Math.pow(center.getY() - onCircle.getY(), 2));
+		this.radius = Math.sqrt(Math.pow(center.getX() - onCircle.getX(), 2)
+			+ Math.pow(center.getY() - onCircle.getY(), 2));
 		
 		addPoints(center);
 	}

@@ -5,13 +5,16 @@ import fr.univ_amu.l3mi.drawing_app.view.CanvasView;
 import javafx.geometry.Point2D;
 import javafx.scene.paint.Color;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class CanvasControllerContext implements PencilValues {
     private Point2D mousePoint;
     private final ShapeCanvasController shapeCanvasController;
-    
     private ContextState state = new ViewerMode();
+    
+    private final List<ShapesCommand> commands = new ArrayList<>();
+    private int undoDepth = 0;
 
     public CanvasControllerContext(ShapeCanvasController shapeCanvasController) {
         this.shapeCanvasController = shapeCanvasController;
@@ -82,11 +85,29 @@ public class CanvasControllerContext implements PencilValues {
     }
 
     public void redo() {
-        // TODO : add redo
+        if (undoDepth > 0) {
+            commands.get(commands.size() - undoDepth).execute(this);
+            undoDepth--;
+            System.out.println("Current undo depth is " + undoDepth);
+        }
     }
 
     public void undo() {
-        // TODO : add undo
+        if (undoDepth < commands.size()) {
+            undoDepth++;
+            commands.get(commands.size() - undoDepth).unexecute(this);
+            System.out.println("Current undo depth is " + undoDepth);
+        }
+    }
+    
+    public void clearHistory() {
+        commands.clear();
+        undoDepth = 0;
+    }
+    
+    public void applyCommand(ShapesCommand command) {
+        commands.add(command);
+        command.execute(this);
     }
 
     public void switchToMode(Mode mode) {
@@ -116,7 +137,7 @@ public class CanvasControllerContext implements PencilValues {
         shapeCanvasController.repaint();
     }
     
-    public List<Shape> shapesContaining (Point2D point) {
+    public List<Shape> shapesContaining(Point2D point) {
         return shapeCanvasController.shapesContaining(point);
     }
     
